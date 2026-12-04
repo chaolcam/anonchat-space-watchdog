@@ -1,0 +1,17 @@
+name: AnonChat Space kontrolü
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Uyku durumunu kontrol et
+        env:
+          HF_WAKE_TOKEN: ${{ secrets.HF_WAKE_TOKEN }}
+        run: python3 watchdog.py
